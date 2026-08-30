@@ -1,7 +1,6 @@
 import fs from 'fs';
 import path from 'path';
 import chalk from 'chalk';
-import { getOpenAIToolsSchema } from '../tools/index.js';
 import { SkillManager } from '../skills/manager.js';
 
 const BASE_SYSTEM_PROMPT = `You are NEXUS — an Elite Modular Engineering Agent.
@@ -29,7 +28,6 @@ Always respond in the same language as the user (e.g. speak Russian if the user 
  * 1. Base prompt
  * 2. Project rules from CLAUDE.md / NEXUS.md
  * 3. Skills instructions
- * 4. Available tools schema
  */
 export function buildSystemPrompt(skillManager?: SkillManager): string {
   let fullSystemPrompt = BASE_SYSTEM_PROMPT;
@@ -56,17 +54,6 @@ export function buildSystemPrompt(skillManager?: SkillManager): string {
       console.log(chalk.gray(`  ⚡ Подключено ${skillManager.getSkillCount()} скиллов в системный промпт.`));
     }
   }
-
-  // Append available tools
-  const toolsSchema = getOpenAIToolsSchema();
-  const compactTools = toolsSchema.map(t => ({
-    name: t.function.name,
-    description: t.function.description,
-    parameters: t.function.parameters
-  }));
-  fullSystemPrompt += `\n\n===============================================================================\n5. AVAILABLE TOOLS\n===============================================================================\n`;
-  fullSystemPrompt += `You have access to the following tools:\n${JSON.stringify(compactTools)}\n\n`;
-  fullSystemPrompt += `To execute a tool, YOU MUST output EXACTLY this format in your text:\n<tool_call>\n{"name": "tool_name", "arguments": {"arg1": "value"}}\n</tool_call>\n`;
 
   return fullSystemPrompt;
 }
