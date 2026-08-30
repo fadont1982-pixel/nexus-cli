@@ -12,7 +12,6 @@ import { handleSlashCommand } from './slashCommands.js';
 import {
   normalizeToolArguments,
   accumulateNativeToolCalls,
-  parseToolCallsFromText,
   ParsedToolCall
 } from './toolCallParser.js';
 
@@ -260,11 +259,6 @@ export class Agent {
         const nativeCalls = Object.values(nativeToolCallsMap);
         if (nativeCalls.length > 0) {
           pendingToolCalls.push(...nativeCalls);
-        }
-
-        // 2. Parse from text if no native calls
-        if (pendingToolCalls.length === 0) {
-          pendingToolCalls = parseToolCallsFromText(fullText);
         }
 
         // Normalize all arguments
