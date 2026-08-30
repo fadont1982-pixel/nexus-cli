@@ -1,0 +1,36 @@
+{
+  "name": "nexus-cli",
+  "version": "6.0.0",
+  "description": "Modular & Safe Autonomous AI Engineering Agent",
+  "type": "module",
+  "bin": {
+    "nexus": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node ./dist/cli.js",
+    "dev": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.8.2",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "diff": "^7.0.0",
+    "dotenv": "^16.4.5",
+    "gray-matter": "^4.0.3",
+    "ignore": "^6.0.2",
+    "marked": "^12.0.2",
+    "marked-terminal": "^7.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.1",
+    "@types/node": "^20.14.9",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
